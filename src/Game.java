@@ -3,15 +3,19 @@ import java.util.Random;
 public class Game {
     private int number;
     private int guessNumber;
+    private int prevGuessNumber;
     private int counter;
 
     public void generateNumberToBeGuessed() {
         Random rand = new Random();
         this.number = rand.nextInt(100) + 1; // 1 to 100
         this.counter = 0; // Reset counter for new game
+        this.guessNumber = 0;
+        this.prevGuessNumber = 0;
     }
 
     public void makeGuess(int guessNumber) {
+        this.prevGuessNumber = this.guessNumber;
         this.guessNumber = guessNumber;
         this.counter++;
     }
@@ -48,16 +52,23 @@ public class Game {
     }
 
     public void displayGuessAgainMessage() {
-        int diff = guessNumber - number;
-        
-        if (diff > 10) {
-            System.out.println("Way too high! Guess again");
-        } else if (diff > 0) {
+        // High/Low Logic
+        if (guessNumber > number) {
             System.out.println("Too high! Guess again.");
-        } else if (diff < -10) {
-            System.out.println("Way too low! Guess again");
         } else {
             System.out.println("Too low! Guess again.");
+        }
+
+        // Warmer/Colder Logic
+        if (counter > 1) {
+            int currentDiff = Math.abs(number - guessNumber);
+            int prevDiff = Math.abs(number - prevGuessNumber);
+
+            if (currentDiff < prevDiff) {
+                System.out.println("Warmer");
+            } else if (currentDiff > prevDiff) {
+                System.out.println("Colder");
+            }
         }
     }
 }
